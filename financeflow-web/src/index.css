@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: 255 255 255;
+    --bg-secondary: 248 249 251;
+    --bg-tertiary: 241 243 246;
+
+    --text-primary: 17 24 39;
+    --text-secondary: 75 85 99;
+    --text-tertiary: 156 163 175;
+
+    --border-default: 229 231 235;
+    --border-strong: 209 213 219;
+
+    --accent: 37 99 235;
+    --accent-hover: 29 78 216;
+    --accent-fg: 255 255 255;
+
+    --success-bg: 220 252 231;
+    --success-fg: 22 101 52;
+    --success-border: 134 239 172;
+
+    --danger-bg: 254 226 226;
+    --danger-fg: 153 27 27;
+    --danger-border: 252 165 165;
+
+    --warning-bg: 254 243 199;
+    --warning-fg: 133 77 14;
+  }
+
+  .dark {
+    --bg-primary: 17 24 39;
+    --bg-secondary: 24 30 45;
+    --bg-tertiary: 31 41 55;
+
+    --text-primary: 243 244 246;
+    --text-secondary: 156 163 175;
+    --text-tertiary: 107 114 128;
+
+    --border-default: 55 65 81;
+    --border-strong: 75 85 99;
+
+    --accent: 59 130 246;
+    --accent-hover: 96 165 250;
+    --accent-fg: 255 255 255;
+
+    --success-bg: 6 78 59;
+    --success-fg: 134 239 172;
+    --success-border: 22 101 52;
+
+    --danger-bg: 127 29 29;
+    --danger-fg: 252 165 165;
+    --danger-border: 153 27 27;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-bg-secondary text-text-primary antialiased;
+  }
+
+  * {
+    @apply border-border;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-primary border border-border rounded-xl;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium
+           transition-colors disabled:opacity-50 disabled:pointer-events-none
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2
+           focus-visible:ring-offset-bg-primary;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-accent-fg hover:bg-accent-hover px-4 py-2;
+  }
+
+  .btn-secondary {
+    @apply btn bg-bg-primary text-text-primary border border-border hover:bg-bg-tertiary px-4 py-2;
+  }
+
+  .btn-ghost {
+    @apply btn text-text-secondary hover:bg-bg-tertiary hover:text-text-primary px-3 py-1.5;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger-bg text-danger-fg hover:bg-danger-border px-4 py-2;
+  }
+
+  .input {
+    @apply w-full bg-bg-primary border border-border rounded-lg px-3 py-2 text-sm
+           placeholder:text-text-tertiary
+           focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-text-secondary mb-1.5;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border-strong));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--text-tertiary));
+}
